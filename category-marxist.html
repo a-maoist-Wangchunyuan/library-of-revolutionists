@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马恩原著专区 - 革命者图书馆</title>
+    <!-- 引用公共样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 -->
+        <header>
+            <h1>马恩原著专区</h1>
+            <div class="subtitle">"哲学家们只是用不同的方式解释世界，而问题在于改变世界。"</div>
+        </header>
+
+        <!-- 顶部导航栏 -->
+        <nav class="nav-bar">
+            <a href="index.html">主页大厅</a>
+            <!-- 注意：当前页面的 a 标签加上 class="active" -->
+            <a href="category-marxist.html" class="active">原著-马恩</a>
+            <a href="category-leninism.html">原著-列斯</a>
+            <a href="category-maoist.html">原著-毛</a>
+            <a href="category-history.html">历史与资料</a>
+            <a href="category-popular.html">通俗读物</a>
+            <a href="category-political-economy.html">政治学与政治经济学</a>
+            <a href="category-military.html">军事学</a>
+            <a href="category-technology.html">实用技术</a>
+        </nav>
+
+        <!-- 本页专属搜索框 -->
+        <input type="text" id="searchInput" placeholder="在 马恩原著 中搜索书名、作者或标签...">
+
+        <!-- 书籍网格列表 -->
+        <div class="grid" id="bookGrid">
+            
+            <!-- ================= 卡片模板开始 ================= -->
+            <div class="card">
+                <div class="category">纲领性文献</div>
+                <h2>《共产党宣言》</h2>
+                <p>马克思、恩格斯合著。国际共产主义运动的第一个纲领性文献，标志着马克思主义的诞生。</p>
+                <div class="tags">
+                    <span class="tag">马恩</span>
+                    <span class="tag">必读</span>
+                </div>
+                <a href="共产党宣言.pdf" target="_blank">阅读</a>
+            </div>
+            
+            <div class="card">
+                <div class="category">政治经济学</div>
+                <h2>《资本论》（第一卷）</h2>
+                <p>马克思倾尽毕生心血写就的巨著，深刻揭示了资本主义生产方式的内在矛盾和剩余价值的秘密。</p>
+                <div class="tags">
+                    <span class="tag">政治经济学</span>
+                    <span class="tag">剩余价值</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">哲学</div>
+                <h2>《德意志意识形态》</h2>
+                <p>马克思、恩格斯合著。系统阐述了历史唯物主义的基本原理，标志着唯物史观的正式创立。</p>
+                <div class="tags">
+                    <span class="tag">唯物史观</span>
+                    <span class="tag">哲学</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">哲学</div>
+                <h2>《1844年经济学哲学手稿》</h2>
+                <p>马克思早期的重要著作，其中关于“异化劳动”的论述，对于我们理解现代打工人的困境极具启发。</p>
+                <div class="tags">
+                    <span class="tag">异化</span>
+                    <span class="tag">手稿</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+            <!-- ================= 卡片模板结束 ================= -->
+
+        </div> <!-- grid 结束 -->
+
+        <!-- 搜索无结果的提示 -->
+        <div id="emptyState">
+            <p>未找到相关文献，请尝试其他关键词。</p>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>没有革命的理论，就不会有革命的运动。</p>
+        </div>
+    </div>
+
+    <!-- 本页专属的搜索脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.card');
+            const emptyState = document.getElementById('emptyState');
+
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    if (text.includes(term)) {
+                        card.style.display = 'flex'; 
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none'; 
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
