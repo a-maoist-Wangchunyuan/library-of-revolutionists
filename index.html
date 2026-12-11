@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏开发十七厂图书馆</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --accent-color: #cc0000;
+            --accent-hover: #ff3333;
+            --secondary-text: #888;
+            --border-color: #333;
+        }
+
+        /* 美化滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(204, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        #searchInput {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            width: 100%;
+            max-width: 300px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            background-image: linear-gradient(145deg, #222 0%, #1e1e1e 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(204, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .category {
+            font-size: 0.8em;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .card h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            font-size: 0.75em;
+            background: #333;
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: #ccc;
+            border: 1px solid #444;
+        }
+
+        .card a {
+            color: var(--text-color);
+            text-decoration: none;
+            background-color: #2a2a2a;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.2s, color 0.2s;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .card a:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        #emptyState {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--secondary-text);
+            font-size: 1.2em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>游戏开发十七厂图书馆</h1>
+            <div class="subtitle">"没有革命的理论，就不会有革命的运动。"</div>
+        </header>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="搜索书名、作者或关键词...">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="原著-马恩">原著-马恩</button>
+                <button class="filter-btn" data-filter="原著-列斯">原著-列斯</button>
+                <button class="filter-btn" data-filter="原著-毛">原著-毛</button>
+                <button class="filter-btn" data-filter="其他-历史">其他-历史</button>
+                <button class="filter-btn" data-filter="其他-军事">其他-军事</button>
+                <button class="filter-btn" data-filter="其他-政治">其他-政治</button>
+                <button class="filter-btn" data-filter="其他-工具">其他-工具</button>
+            </div>
+        </div>
+
+        <div class="grid" id="libraryGrid">
+            <!-- 卡片 1 -->
+            <div class="card" data-category="原著-毛">
+                <div class="category">原著-毛</div>
+                <h2>《毛泽东选集》（1-7卷合集）</h2>
+                <p>包含官方原版五卷，以及涵盖了建国后至文革时期的重要文献的由网友“静火”整理的第六、七卷。</p>
+                <div class="tags"><span class="tag">静火版</span><span class="tag">必读</span></div>
+                <!-- 注意：这里的链接如果是空，建议用 javascript:void(0); 防止页面跳顶 -->
+                <a href="javascript:void(0);" title="尚未上传链接，请上传后修改 href" onclick="alert('文献尚未上传，请稍后！')">查阅文献 (即将上线)</a>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="card" data-category="原著-列斯">
+                <div class="category">原著-列斯</div>
+                <h2>《怎么办？》</h2>
+                <p>列宁关于建党学说的核心著作，论述了“灌输论”和建立职业革命家组织的重要性。</p>
+                <div class="tags"><span class="tag">列宁</span><span class="tag">建党</span></div>
+                <a href="javascript:void(0);" title="尚未上传链接，请上传后修改 href" onclick="alert('文献尚未上传，请稍后！')">查阅文献 (即将上线)</a>
+            </div>
+
+            <!-- 卡片 4 -->
+            <div class="card" data-category="其他-历史">
+                <div class="category">其他-历史</div>
+                <h2>《毛泽东大传》</h2>
+                <p>东方直心著。具有相当客观性的伟人传记。</p>
+                <div class="tags"><span class="tag">传记</span><span class="tag">历史</span></div>
+                <a href="javascript:void(0);" title="尚未上传链接，请上传后修改 href" onclick="alert('文献尚未上传，请稍后！')">查阅文献 (即将上线)</a>
+            </div>
+        </div>
+
+        <!-- 空状态提示 -->
+        <div id="emptyState">
+            <p>未找到相关文献，请尝试其他关键词。</p>
+        </div>
+
+        <div class="footer">
+            <p>Building a better world, one line of code and one page of theory at a time.</p>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+        const emptyState = document.getElementById('emptyState');
+
+        // 记录当前的搜索词和分类
+        let currentSearchTerm = '';
+        let currentFilter = 'all';
+
+        // 核心过滤函数：同时考虑搜索和分类
+        function filterCards() {
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const category = card.getAttribute('data-category');
+                
+                // 判断是否匹配搜索词
+                const matchesSearch = text.includes(currentSearchTerm);
+                // 判断是否匹配分类
+                const matchesFilter = (currentFilter === 'all' || category === currentFilter);
+
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 控制空状态显示
+            if (visibleCount === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // 搜索框事件
+        searchInput.addEventListener('input', (e) => {
+            currentSearchTerm = e.target.value.toLowerCase();
+            filterCards();
+        });
+
+        // 分类按钮事件
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除其他按钮的 active
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // 激活当前按钮
+                btn.classList.add('active');
+                
+                currentFilter = btn.getAttribute('data-filter');
+                filterCards();
+            });
+        });
+    </script>
+</body>
+</html>
