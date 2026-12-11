@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毛泽东原著专区 - 游戏开发十七厂图书馆</title>
+    <!-- 引用公共样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 -->
+        <header>
+            <h1>毛泽东原著专区</h1>
+            <div class="subtitle">"革命无罪，造反有理！"</div>
+        </header>
+
+        <!-- 顶部导航栏 -->
+        <nav class="nav-bar">
+            <a href="index.html">主页大厅</a>
+            <a href="category-marxism.html">原著-马恩</a>
+            <a href="category-leninism.html">原著-列斯</a>
+            <!-- 注意：当前页面的 a 标签加上 class="active" -->
+            <a href="category-maoist.html" class="active">原著-毛</a>
+            <a href="category-history.html">历史与资料</a>
+            <a href="category-popular.html">通俗读物</a>
+            <a href="category-political-economy.html">政治学与政治经济学</a>
+            <a href="category-military.html">军事学</a>
+            <a href="category-technology.html">实用技术</a>
+        </nav>
+
+        <!-- 本页专属搜索框 -->
+        <input type="text" id="searchInput" placeholder="在 毛泽东原著 中搜索书名、作者或标签...">
+
+        <!-- 书籍网格列表 -->
+        <div class="grid" id="bookGrid">
+            
+            <!-- ================= 卡片模板开始 ================= -->
+            <div class="card">
+                <div class="category">选集</div>
+                <h2>《毛泽东选集》（1-7卷合集）</h2>
+                <p>包含官方原版五卷，以及由网友“静火”整理的第六、七卷重要文献。</p>
+                <div class="tags">
+                    <span class="tag">选集</span>
+                    <span class="tag">必读</span>
+                </div>
+                <!-- 替换成你 GitHub Releases 的真实直链 -->
+	<a href="毛泽东选集.epub" target="_blank">阅读</a>
+            </div>
+            
+            <div class="card">
+                <div class="category">传记</div>
+                <h2>《毛泽东诗词集》</h2>
+                <p>伟人的诗词。从中可以反映出其伟大思想和事迹的冰山一角。</p>
+                <div class="tags">
+                    <span class="tag">诗词</span>
+                </div>
+	<a href="毛泽东诗词选.pdf" target="_blank">阅读</a>
+            </div>
+            <!-- ================= 卡片模板结束 ================= -->
+
+        </div> <!-- grid 结束 -->
+
+        <!-- 搜索无结果的提示 -->
+        <div id="emptyState">
+            <p>未找到相关文献，请尝试其他关键词。</p>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>没有革命的理论，就不会有革命的运动。</p>
+        </div>
+    </div>
+
+    <!-- 本页专属的搜索脚本 -->
+    <script>
+        // 等待页面 DOM 加载完毕后执行
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.card');
+            const emptyState = document.getElementById('emptyState');
+
+            // 监听搜索框输入
+            searchInput.addEventListener('input', (e) => {
+                // 获取输入值，转小写，去除首尾空格
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    // 获取卡片内所有的文字内容（包括书名、描述、标签等）
+                    const text = card.textContent.toLowerCase();
+                    
+                    // 如果文字内容包含搜索词
+                    if (text.includes(term)) {
+                        card.style.display = 'flex'; // 显示卡片
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none'; // 隐藏卡片
+                    }
+                });
+
+                // 如果没有匹配的卡片，显示提示语
+                if (visibleCount === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
