@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灰皮书专区 - 游戏开发十七厂图书馆</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23cc0000%22>☭</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>灰皮书专区 (内部参考)</h1>
+            <div class="subtitle">“资本来到世间，从头到脚，每个毛孔都滴着血和肮脏的东西。”</div>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html">主页大厅</a>
+            <a href="category-marxism.html">原著-马恩</a>
+            <a href="category-leninism.html">原著-列斯</a>
+            <a href="category-maoist.html">原著-毛</a>
+            <a href="category-history.html">历史与资料</a>
+            <a href="category-popular.html">通俗读物</a>
+            <a href="category-political-economy.html">政治学与政治经济学</a>
+            <a href="category-military.html">军事学</a>
+            <a href="category-technology.html">实用技术</a>
+            <!-- 加上新专区的高亮 -->
+            <a href="category-grey.html" class="active">灰皮书</a>
+        </nav>
+
+        <input type="text" id="searchInput" placeholder="在 灰皮书 中搜索书名、作者或标签...">
+
+        <div class="grid" id="bookGrid">
+            
+            <!-- 卡片模板 -->
+            <div class="card">
+                <div class="category">资产阶级经济学</div>
+                <h2>《通往奴役之路》</h2>
+                <p>哈耶克著。新自由主义经典之作，供批判资产阶级法权与市场原教旨主义使用。</p>
+                <div class="tags">
+                    <span class="tag" style="border-color:#888; color:#aaa;">反面教材</span>
+                    <span class="tag">哈耶克</span>
+                </div>
+                <!-- 替换为真实链接 -->
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">修正主义</div>
+                <h2>《无产阶级专政》</h2>
+                <p>考茨基著。被列宁在《无产阶级革命和叛徒考茨基》中全面批判的“叛徒”著作。</p>
+                <div class="tags">
+                    <span class="tag" style="border-color:#888; color:#aaa;">反面教材</span>
+                    <span class="tag">考茨基</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">托派/极左</div>
+                <h2>《被背叛的革命》</h2>
+                <p>托洛茨基著。供研究托派理论与国际共运史左翼异端使用。</p>
+                <div class="tags">
+                    <span class="tag" style="border-color:#888; color:#aaa;">反面教材</span>
+                    <span class="tag">托洛茨基</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+        </div>
+
+        <div id="emptyState">
+            <p>未找到相关文献，请尝试其他关键词。</p>
+        </div>
+
+        <div class="footer">
+            <p>没有革命的理论，就不会有革命的运动。</p>
+        </div>
+    </div>
+
+    <!-- 搜索脚本保持不变 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.card');
+            const emptyState = document.getElementById('emptyState');
+
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    if (text.includes(term)) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
