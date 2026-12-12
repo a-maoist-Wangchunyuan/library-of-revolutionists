@@ -1,5 +1,6 @@
 # 游戏开发十七厂图书馆 (Library of Revolutionists)
 **🔗 在线访问地址：[点击入馆阅览](https://a-maoist-wangchunyuan.github.io/library-of-revolutionists/index.html)**
+**如果你的设备有足够的存储空间，也可以完整克隆本项目，在本地阅读。**
 
 > “全世界无产者，联合起来！”
 ![战无不胜的马克思列宁主义毛泽东思想万岁](马列主义毛思想万岁.jpg)
