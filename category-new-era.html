@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国新时代特色社会主义专区 - 游戏开发十七厂图书馆</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23cc0000%22>☭</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>中国新时代特色社会主义专区</h1>
+            <div class="subtitle">"解放思想，开动脑筋，实事求是。"</div>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html">主页大厅</a>
+            <a href="category-marxism.html">原著-马恩</a>
+            <a href="category-leninism.html">原著-列斯</a>
+            <a href="category-maoism.html">原著-毛</a>
+            <a href="category-history.html">历史与资料</a>
+            <a href="category-popular.html">通俗读物</a>
+            <a href="category-political-economy.html">政治学与政治经济学</a>
+            <a href="category-military.html">军事学</a>
+            <a href="category-technology.html">实用技术</a>
+            <a href="category-grey.html">灰皮书</a>
+            <a href="category-new-era.html" class="active">新时代专栏</a>
+        </nav>
+
+        <input type="text" id="searchInput" placeholder="在 新时代专栏 中搜索...">
+
+        <div class="grid" id="bookGrid">
+            
+            <div class="card">
+                <div class="category">重要理论</div>
+                <h2>《习近平新时代中国特色社会主义思想学习纲要》</h2>
+                <p>当代中国马克思主义、二十一世纪马克思主义，全党全国人民为实现中华民族伟大复兴而奋斗的行动指南。</p>
+                <div class="tags">
+                    <span class="tag" style="border-color:#cc0000; color:#cc0000;">必读经典</span>
+                    <span class="tag">新时代</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">治国理政</div>
+                <h2>《习近平谈治国理政》</h2>
+                <p>生动记录了以习近平同志为核心的党中央，推动中国特色社会主义进入新时代的伟大实践。</p>
+                <div class="tags">
+                    <span class="tag">伟大复兴</span>
+                    <span class="tag">中国梦</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">百年征程</div>
+                <h2>《邓小平选集》</h2>
+                <p>改革开放总设计师伟大同志邓小平的著述，为我们新时代青年指引着方向。</p>
+                <div class="tags">
+                    <span class="tag">选集</span>
+            </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">人类命运共同体</div>
+                <h2>《构建人类命运共同体》</h2>
+                <p>胸怀天下，担当尽责。弘扬和平、发展、公平、正义、民主、自由的全人类共同价值。</p>
+                <div class="tags">
+                    <span class="tag">外交思想</span>
+                    <span class="tag">一带一路</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">生态文明</div>
+                <h2>《论坚持人与自然和谐共生》</h2>
+                <p>绿水青山就是金山银山。全面贯彻新发展理念，建设人与自然和谐共生的美丽中国。</p>
+                <div class="tags">
+                    <span class="tag">绿色发展</span>
+                    <span class="tag">生态文明</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+        </div>
+
+        <div id="emptyState"><p>未找到相关文献，请尝试其他关键词。</p></div>
+        <div class="footer"><p>没有革命的理论，就不会有革命的运动。</p></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.card');
+            const emptyState = document.getElementById('emptyState');
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+                cards.forEach(card => {
+                    if (card.textContent.toLowerCase().includes(term)) {
+                        card.style.display = 'flex'; visibleCount++;
+                    } else { card.style.display = 'none'; }
+                });
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

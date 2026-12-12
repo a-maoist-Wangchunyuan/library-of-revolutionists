@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通俗读物与文艺 - 游戏开发十七厂图书馆</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23cc0000%22>☭</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>通俗读物与文艺</h1>
+            <div class="subtitle">"我们的文学艺术都是为人民大众的。"/div>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html">主页大厅</a>
+            <a href="category-marxism.html">原著-马恩</a>
+            <a href="category-leninism.html">原著-列斯</a>
+            <a href="category-maoism.html">原著-毛</a>
+            <a href="category-new-era.html">新时代思想</a>
+            <a href="category-history.html">历史与资料</a>
+            <a href="category-popular.html" class="active">通俗读物与文艺</a>
+            <a href="category-political-economy.html">政治学与政治经济学</a>
+            <a href="category-military.html">军事学</a>
+            <a href="category-technology.html">实用技术</a>
+            <a href="category-grey.html">灰皮书</a>
+        </nav>
+
+        <input type="text" id="searchInput" placeholder="在 通俗读物与文艺 中搜索书名、作者或标签...">
+
+        <div class="grid" id="bookGrid">
+            <div class="card">
+                <div class="category">报告文学</div>
+                <h2>《红星照耀中国》</h2>
+                <p>埃德加·斯诺著。西方记者突破封锁，向世界真实报道中国共产党和中国工农红军的经典之作。</p>
+                <div class="tags">
+                    <span class="tag">纪实</span><span class="tag">长征</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+            
+            <div class="card">
+                <div class="category">红色小说</div>
+                <h2>《钢铁是怎样炼成的》</h2>
+                <p>奥斯特洛夫斯基著。保尔·柯察金的一生，是无产阶级战士钢铁意志的绝佳写照。</p>
+                <div class="tags">
+                    <span class="tag">小说</span><span class="tag">保尔</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+
+            <div class="card">
+                <div class="category">理论科普</div>
+                <h2>《大海航行靠舵手》</h2>
+                <p>上世纪60年代广为传唱的红歌，反映了群众对毛主席的真心拥护。</p>
+                <div class="tags">
+                    <span class="tag">音乐</span>
+                </div>
+                <a href="javascript:void(0);" onclick="alert('资料尚未上传！')">阅读</a>
+            </div>
+        </div>
+
+        <div id="emptyState"><p>未找到相关文献，请尝试其他关键词。</p></div>
+        <div class="footer"><p>没有革命的理论，就不会有革命的运动。</p></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.card');
+            const emptyState = document.getElementById('emptyState');
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+                cards.forEach(card => {
+                    if (card.textContent.toLowerCase().includes(term)) {
+                        card.style.display = 'flex'; visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
