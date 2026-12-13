@@ -49,56 +49,21 @@ body {
     border-bottom: 2px solid transparent;
 }
 
-.nav-bar a:hover {
-    color: var(--text-color);
-}
-
+.nav-bar a:hover { color: var(--text-color); }
 .nav-bar a.active {
     color: var(--accent-color);
     font-weight: 600;
     border-bottom: 2px solid var(--accent-color);
 }
 
-.container { 
-    max-width: 1080px; 
-    margin: 0 auto; 
-}
+.container { max-width: 1080px; margin: 0 auto; }
 
 /* 页面头部 */
 header { 
     text-align: center; 
     margin-bottom: 40px; 
-    
-    /* 用 ::before 伪元素来专门做图片横幅 */
-    position: relative;
-    padding-top: 160px; /* 给顶部的横幅留出空间 */
-    padding-bottom: 24px;
-    
+    padding-bottom: 24px; 
     border-bottom: 2px solid var(--accent-color); 
-}
-
-/* 这里是图片横幅的魔法 */
-header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 140px; /* 横幅的高度 */
-    
-    /* 插入你的图片 */
-    background-image: url('马列主义毛思想万岁.jpg');
-    background-size: cover;
-    background-position: center 100%; /* 调整百分比可以改变图片的上下裁切位置 */
-    
-    /* 同样可以加一点遮罩或边框 */
-    border-bottom: 3px solid var(--accent-color);
-    border-radius: 8px 8px 0 0; 
-}
-
-/* 让标题文字保持原本的颜色，更加突兀清晰 */
-header h1 {
-    color: var(--accent-color);
 }
 
 h1 { 
@@ -141,11 +106,7 @@ h1 {
 }
 
 /* 网格与卡片 */
-.grid { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
-    gap: 24px; 
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
 
 .card {
     background-color: var(--card-bg);
@@ -190,12 +151,7 @@ h1 {
     flex-grow: 1; 
 }
 
-.tags { 
-    display: flex; 
-    gap: 8px; 
-    flex-wrap: wrap; 
-    margin-bottom: 20px; 
-}
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 
 .tag { 
     font-size: 0.75em; 
@@ -221,13 +177,8 @@ h1 {
     display: inline-block;
 }
 
-.card a:hover { 
-    background-color: var(--accent-hover); 
-}
-
-.card a:active {
-    transform: scale(0.98);
-}
+.card a:hover { background-color: var(--accent-hover); }
+.card a:active { transform: scale(0.98); }
 
 #emptyState { 
     display: none; 
@@ -246,4 +197,71 @@ h1 {
     border-top: 1px solid var(--border-color); 
     padding-top: 24px; 
     font-family: var(--serif);
+}
+
+/* =========================================
+   专属页面样式：阅览须知 (readme.html)
+   ========================================= */
+.readme-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    font-family: var(--serif);
+    line-height: 2;
+}
+
+.readme-content h2 {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 30px;
+    font-size: 1.4em;
+}
+
+.readme-content h2:first-child { margin-top: 0; }
+
+.readme-content p, .readme-content ul {
+    font-size: 16px;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.readme-content ul { padding-left: 20px; }
+.readme-content li { margin-bottom: 10px; }
+
+.readme-content a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+.readme-content a:hover { color: var(--accent-hover); }
+
+.warning-box {
+    background-color: #fdf4f2;
+    border-left: 4px solid var(--accent-color);
+    padding: 15px 20px;
+    margin: 25px 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.warning-box strong {
+    color: var(--accent-color);
+    font-size: 1.1em;
+}
+
+/* =========================================
+   移动端全局适配
+   ========================================= */
+@media (max-width: 600px) {
+    body { padding: 20px 15px; }
+    header h1 { font-size: 1.8em; }
+    
+    /* readme 页面在手机端的适配 */
+    .readme-content { padding: 20px; }
+    .readme-content h2 { font-size: 1.2em; }
+    .readme-content p, .readme-content ul { font-size: 15px; }
 }
