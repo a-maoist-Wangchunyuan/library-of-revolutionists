@@ -451,3 +451,51 @@ body.reader[data-theme="dark"] .chapter p.epigraph { background: #3a2b26; }
     text-align: center; text-indent: 0; font-size: .82em;
     color: var(--secondary-text); font-family: var(--sans); margin-top: 2em;
 }
+/* =========================================
+   1975 注释本阅读器样式 (共产党宣言.html)
+   ========================================= */
+.reader .block-label {
+    font-family: var(--sans); font-size: .78em; font-weight: 700;
+    color: var(--accent-color); letter-spacing: .12em;
+    text-indent: 0; margin: 0 0 .55em;
+}
+.reader .original-block {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color); border-radius: 0 6px 6px 0;
+    padding: 16px 22px; margin: 1.6em 0;
+}
+.reader .original-block p {
+    font-size: 1.08em; font-weight: 600; line-height: 1.95;
+    text-indent: 2em; margin: 0 0 .75em; color: var(--text-color);
+}
+.reader .original-block p:last-child { margin-bottom: 0; }
+.reader .commentary-block { margin: 1.4em 0; }
+.reader .commentary-block p { text-indent: 2em; margin: 0 0 .85em; }
+.reader .front-epigraph {
+    text-align: center; font-size: 1.18em; font-weight: 700;
+    text-indent: 0; margin: 0 0 1em; color: var(--accent-color);
+}
+.reader .front-epigraph + p { text-indent: 2em; }
+.reader .chapter-notes {
+    margin-top: 2.6em; padding-top: 1.2em;
+    border-top: 1px dashed var(--border-color);
+}
+.reader .chapter-notes h4 {
+    font-family: var(--sans); font-size: .92em; color: var(--accent-color);
+    text-indent: 0; margin: 0 0 .8em;
+}
+.reader .chapter-notes p {
+    text-indent: 0; font-size: .84em; line-height: 1.8;
+    color: var(--secondary-text); margin: 0 0 .55em;
+}
+.reader .source-banner {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: 6px; padding: 12px 16px; margin: 0 0 28px;
+    font-family: var(--sans); font-size: .82em; line-height: 1.8;
+    color: var(--secondary-text); text-indent: 0;
+}
+.reader .toc-group {
+    display: block; padding: 8px 14px 4px; font-size: .78em;
+    font-weight: 700; color: var(--secondary-text);
+    font-family: var(--sans); letter-spacing: .06em;
+}
