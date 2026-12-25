@@ -265,3 +265,140 @@ h1 {
     .readme-content h2 { font-size: 1.2em; }
     .readme-content p, .readme-content ul { font-size: 15px; }
 }
+
+/* =========================================
+   专属页面样式：长篇阅读器 (毛泽东大传.html)
+   ========================================= */
+body.reader {
+    --reader-size: 18px;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: var(--reader-size);
+    line-height: 1.9;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color .2s, color .2s;
+}
+body.reader[data-theme="dark"] {
+    --bg-color: #191817;
+    --text-color: #e4dfd7;
+    --card-bg: #232120;
+    --secondary-text: #9a9187;
+    --border-color: #373430;
+}
+.reader * { box-sizing: border-box; }
+.reader #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--accent-color); z-index: 60; transition: width .1s;
+}
+.reader #topbar {
+    position: fixed; top: 3px; left: 0; right: 0; height: 52px;
+    background: var(--card-bg); border-bottom: 1px solid var(--border-color);
+    display: flex; align-items: center; gap: 10px; padding: 0 16px;
+    z-index: 50; box-shadow: 0 2px 14px rgba(0,0,0,.08);
+}
+.reader .icon-btn {
+    border: 1px solid var(--border-color); background: transparent;
+    color: var(--text-color); border-radius: 6px; height: 32px;
+    min-width: 32px; padding: 0 9px; cursor: pointer; font-size: 14px;
+    font-family: var(--sans);
+}
+.reader .icon-btn:hover { background: #f4f0e8; border-color: var(--accent-color); }
+body.reader[data-theme="dark"] .icon-btn:hover { background: #332e2a; }
+.reader #top-title {
+    flex: 1; min-width: 0; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; font-size: 14px; color: var(--secondary-text);
+    font-family: var(--sans);
+}
+.reader #sidebar {
+    position: fixed; top: 55px; bottom: 0; left: 0; width: 300px;
+    background: var(--card-bg); border-right: 1px solid var(--border-color);
+    display: flex; flex-direction: column; z-index: 40;
+    transition: transform .25s ease;
+}
+.reader #sidebar.collapsed { transform: translateX(-300px); }
+.reader .side-head { padding: 16px 16px 10px; border-bottom: 1px solid var(--border-color); }
+.reader .side-head h1 {
+    margin: 0 0 4px; font-size: 17px; line-height: 1.4; font-weight: 600;
+    letter-spacing: 1px; color: var(--accent-color);
+}
+.reader .side-head p {
+    margin: 0; font-size: 12px; color: var(--secondary-text); font-family: var(--sans);
+}
+.reader .side-head a { color: var(--accent-color); font-size: 12px; font-family: var(--sans); }
+.reader #search {
+    width: 100%; margin-top: 12px; padding: 8px 10px;
+    border: 1px solid var(--border-color); border-radius: 6px;
+    background: var(--bg-color); color: var(--text-color); font-size: 13px;
+    outline: none; font-family: var(--sans);
+}
+.reader #search:focus { border-color: var(--accent-color); }
+.reader #toc { overflow-y: auto; flex: 1; padding: 8px 0 40px; }
+.reader .toc-link {
+    display: flex; gap: 8px; align-items: baseline; padding: 6px 12px;
+    text-decoration: none; color: var(--text-color); font-size: 13px;
+    line-height: 1.5; font-family: var(--sans);
+}
+.reader .toc-link:hover { background: #f4f0e8; }
+body.reader[data-theme="dark"] .toc-link:hover { background: #332e2a; }
+.reader .toc-link.active {
+    background: #fdf4f2; color: var(--accent-color); font-weight: 600;
+    border-left: 3px solid var(--accent-color); padding-left: 9px;
+}
+body.reader[data-theme="dark"] .toc-link.active { background: #3a2b26; }
+.reader .toc-num {
+    flex: none; width: 26px; text-align: right; color: var(--secondary-text);
+    font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.reader .toc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader #main { margin-left: 300px; padding: 84px 24px 80px; transition: margin-left .25s ease; }
+.reader #main.expanded { margin-left: 0; }
+.reader .article {
+    max-width: 780px; margin: 0 auto; background: var(--card-bg);
+    border: 1px solid var(--border-color); border-radius: 8px;
+    padding: 48px 60px 72px; box-shadow: 0 4px 15px rgba(0,0,0,.03);
+}
+.reader .chapter { scroll-margin-top: 70px; }
+.reader .chapter + .chapter {
+    border-top: 1px dashed var(--border-color); margin-top: 48px; padding-top: 36px;
+}
+.reader .chapter-meta {
+    font-family: var(--sans); font-size: 12px; color: var(--secondary-text);
+    letter-spacing: .08em; margin: 0 0 22px; text-align: center;
+}
+.reader .chapter h1, .reader .chapter h2, .reader .chapter h3 {
+    text-align: center; line-height: 1.5; color: var(--text-color);
+    font-weight: 600; margin: 0 0 28px; letter-spacing: 0;
+}
+.reader .chapter h1 { font-size: 1.7em; }
+.reader .chapter h2 { font-size: 1.45em; }
+.reader .chapter h3 { font-size: 1.25em; }
+.reader .chapter p { text-indent: 2em; margin: 0 0 .85em; text-align: justify; word-break: break-word; }
+.reader .chapter p.epigraph {
+    text-indent: 0; margin: 0 0 1.6em; padding: .75em 1.2em;
+    border-left: 3px solid var(--accent-color); background: #fdf4f2;
+    font-size: .94em; line-height: 1.85; border-radius: 0 4px 4px 0;
+}
+body.reader[data-theme="dark"] .chapter p.epigraph { background: #3a2b26; }
+.reader .chapter p.epigraph + p.epigraph { margin-top: -.8em; }
+.reader .chapter div { text-align: inherit; }
+.reader .cover-chapter { text-align: center; padding: 20px 0 40px; }
+.reader .cover-chapter img {
+    max-width: 100%; max-height: 70vh; border-radius: 4px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.reader .cover-chapter p { text-indent: 0; text-align: center; }
+.reader #bottom-nav { max-width: 780px; margin: 24px auto 0; display: flex; justify-content: space-between; gap: 12px; }
+.reader #top-btn {
+    position: fixed; right: 22px; bottom: 22px; z-index: 45;
+    border-radius: 50%; width: 42px; height: 42px; font-size: 18px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.12); opacity: 0;
+    pointer-events: none; transition: opacity .2s;
+}
+.reader #top-btn.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 900px) {
+    .reader #sidebar { transform: translateX(-300px); }
+    .reader #sidebar.open { transform: translateX(0); }
+    .reader #main, .reader #main.expanded { margin-left: 0; padding: 76px 12px 60px; }
+    .reader .article { padding: 28px 20px 48px; }
+}
