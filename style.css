@@ -402,3 +402,52 @@ body.reader[data-theme="dark"] .chapter p.epigraph { background: #3a2b26; }
     .reader #main, .reader #main.expanded { margin-left: 0; padding: 76px 12px 60px; }
     .reader .article { padding: 28px 20px 48px; }
 }
+
+/* =========================================
+   共宣阅读器补充样式 (共产党宣言.html)
+   ========================================= */
+.reader .article-edition-note {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color); border-radius: 0 6px 6px 0;
+    padding: 14px 18px; margin: 0 0 32px; font-size: .88em;
+    color: var(--secondary-text); font-family: var(--sans); line-height: 1.8;
+}
+.reader .citation-ref {
+    color: var(--accent-color); font-size: .72em; vertical-align: super;
+    text-decoration: none; font-family: var(--sans); margin-left: 1px;
+}
+.reader .citation-ref:hover { text-decoration: underline; }
+.reader .editor-inline-note {
+    display: inline; font-size: .85em; color: var(--secondary-text);
+    font-family: var(--sans); margin: 0 .3em;
+}
+.reader .chapter h2 { font-size: 1.35em; margin-top: 0; }
+.reader .chapter h3 { font-size: 1.18em; margin-top: 1.6em; }
+.reader .chapter h4 { font-size: 1.04em; margin-top: 1.4em; font-family: var(--serif); color: var(--text-color); }
+.reader .chapter h5 { font-size: .98em; margin-top: 1.2em; font-family: var(--serif); color: var(--secondary-text); }
+.reader .signature-meta {
+    text-align: right; text-indent: 0; color: var(--secondary-text);
+    font-size: .92em; margin-top: 1.6em; line-height: 1.9;
+}
+.reader .signature-meta span { display: block; }
+.reader blockquote {
+    margin: 1.2em 1.5em; padding: .4em 1.2em;
+    border-left: 3px solid var(--border-color); color: var(--secondary-text);
+}
+.reader blockquote p { text-indent: 0; }
+.reader .quote-line { display: block; text-align: center; text-indent: 0; }
+.reader .manifesto-final-line {
+    text-align: center; text-indent: 0; font-weight: 600;
+    color: var(--accent-color); letter-spacing: 2px; margin-top: 1.5em;
+}
+.reader .article-footnotes p, .reader .section-block[id="13"] p {
+    text-indent: 0; font-size: .88em; line-height: 1.85; margin-bottom: 1em;
+}
+.reader .article-footnotes p:target {
+    background: var(--accent-soft, #fdf4f2); border-radius: 4px; padding: 6px 10px;
+}
+.reader .note-number, .reader .bold-black { font-weight: 600; color: var(--accent-color); }
+.reader .small-meta {
+    text-align: center; text-indent: 0; font-size: .82em;
+    color: var(--secondary-text); font-family: var(--sans); margin-top: 2em;
+}
